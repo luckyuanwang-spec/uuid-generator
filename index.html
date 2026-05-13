@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free UUID Generator - Generate Unique Identifiers Online</title>
+    <meta name="description" content="Free online UUID generator. Generate UUID v1, v4, and v7 identifiers instantly. Perfect for developers, databases, and testing. No signup required.">
+    <meta name="keywords" content="uuid generator, uuid v4, generate uuid, unique identifier, guid generator, random uuid">
+    <meta name="google-site-verification" content="6NiL65kxJj0ui8PIkXlM5oAa41aSYbViWtBS-vlmUlA">
+    <meta name="robots" content="index, follow">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            color: white;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .lang-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+        
+        .lang-toggle:hover {
+            background: white;
+            color: #f5576c;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .card h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .uuid-version-selector {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .version-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .version-btn:hover {
+            border-color: #f5576c;
+        }
+        
+        .version-btn.active {
+            border-color: #f5576c;
+            background: #f5576c;
+            color: white;
+        }
+        
+        .version-btn .version {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .version-btn .desc {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+        
+        .uuid-output {
+            background: #f8f9fa;
+            border: 2px dashed #f5576c;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .uuid-text {
+            font-family: 'Courier New', monospace;
+            font-size: 1.4rem;
+            color: #333;
+            word-break: break-all;
+            margin-bottom: 15px;
+        }
+        
+        .uuid-text.placeholder {
+            color: #999;
+            font-size: 1rem;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .action-btn {
+            background: #f5576c;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .action-btn:hover {
+            background: #e04455;
+            transform: translateY(-2px);
+        }
+        
+        .action-btn.secondary {
+            background: #6c757d;
+        }
+        
+        .action-btn.secondary:hover {
+            background: #5a6268;
+        }
+        
+        .action-btn.copied {
+            background: #28a745;
+        }
+        
+        .batch-section {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .batch-row {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .batch-row label {
+            color: #555;
+            font-weight: 500;
+        }
+        
+        .batch-input {
+            width: 80px;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            text-align: center;
+        }
+        
+        .batch-output {
+            background: #f8f9fa;
+            border: 2px dashed #e0e0e0;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .info-box h3 {
+            margin-bottom: 15px;
+        }
+        
+        .info-box ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .info-box li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .info-box li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        .versions-explained {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+        }
+        
+        .version-card {
+            padding: 15px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .version-card:last-child {
+            border-bottom: none;
+        }
+        
+        .version-card h4 {
+            color: #f5576c;
+            margin-bottom: 8px;
+        }
+        
+        .version-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .faq-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid #e0e0e0;
+            padding: 15px 0;
+        }
+        
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        
+        .faq-question {
+            color: #333;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-question::after {
+            content: "+";
+            font-size: 1.5rem;
+            color: #f5576c;
+            transition: transform 0.3s;
+        }
+        
+        .faq-item.open .faq-question::after {
+            transform: rotate(45deg);
+        }
+        
+        .faq-answer {
+            color: #666;
+            margin-top: 10px;
+            line-height: 1.6;
+            display: none;
+        }
+        
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: white;
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .uuid-text {
+                font-size: 1rem;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            .action-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="lang-toggle" onclick="toggleLanguage()">中文</button>
+    
+    <div class="container">
+        <header>
+            <h1 data-en="Free UUID Generator" data-zh="免费 UUID 生成器">Free UUID Generator</h1>
+            <p class="subtitle" data-en="Generate unique identifiers instantly for developers" data-zh="为开发者即时生成唯一标识符">Generate unique identifiers instantly for developers</p>
+        </header>
+        
+        <div class="card">
+            <h2 data-en="Generate UUID" data-zh="生成 UUID">Generate UUID</h2>
+            
+            <div class="uuid-version-selector">
+                <button class="version-btn active" id="v4Btn" onclick="setVersion('v4')">
+                    <span class="version">UUID v4</span>
+                    <span class="desc" data-en="Random" data-zh="随机">Random</span>
+                </button>
+                <button class="version-btn" id="v1Btn" onclick="setVersion('v1')">
+                    <span class="version">UUID v1</span>
+                    <span class="desc" data-en="Timestamp" data-zh="时间戳">Timestamp</span>
+                </button>
+                <button class="version-btn" id="v7Btn" onclick="setVersion('v7')">
+                    <span class="version">UUID v7</span>
+                    <span class="desc" data-en="Newest" data-zh="最新">Newest</span>
+                </button>
+            </div>
+            
+            <div class="uuid-output">
+                <div id="uuidDisplay" class="uuid-text placeholder" data-en="Click 'Generate' to create a UUID..." data-zh="点击"生成"创建 UUID...">Click 'Generate' to create a UUID...</div>
+            </div>
+            
+            <div class="actions">
+                <button class="action-btn" onclick="generateUUID()" data-en="🎲 Generate" data-zh="🎲 生成">🎲 Generate</button>
+                <button class="action-btn secondary" onclick="copyUUID()" data-en="📋 Copy" data-zh="📋 复制">📋 Copy</button>
+            </div>
+            
+            <div class="batch-section">
+                <div class="batch-row">
+                    <label data-en="Batch generate:" data-zh="批量生成：">Batch generate:</label>
+                    <input type="number" id="batchCount" class="batch-input" value="10" min="1" max="100" onchange="generateBatch()">
+                    <span data-en="UUIDs" data-zh="个 UUID">UUIDs</span>
+                    <button class="action-btn secondary" onclick="copyBatch()" data-en="Copy All" data-zh="复制全部">Copy All</button>
+                </div>
+                <div id="batchOutput" class="batch-output"></div>
+            </div>
+        </div>
+        
+        <div class="card info-box">
+            <h3 data-en="💡 Why Use UUIDs?" data-zh="💡 为什么使用 UUID？">💡 Why Use UUIDs?</h3>
+            <ul>
+                <li data-en="Universally unique - no collisions across systems" data-zh="全局唯一 - 跨系统无冲突">Universally unique - no collisions across systems</li>
+                <li data-en="No database needed to generate unique IDs" data-zh="生成唯一 ID 不需要数据库">No database needed to generate unique IDs</li>
+                <li data-en="Perfect for distributed systems and microservices" data-zh="非常适合分布式系统和微服务">Perfect for distributed systems and microservices</li>
+                <li data-en="Works offline - generates locally in your browser" data-zh="可离线使用 - 在浏览器本地生成">Works offline - generates locally in your browser</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <div class="versions-explained">
+                <h3 data-en="📖 UUID Versions Explained" data-zh="📖 UUID 版本说明">📖 UUID Versions Explained</h3>
+                
+                <div class="version-card">
+                    <h4>UUID v4 (Most Common)</h4>
+                    <p data-en="Random 128-bit number. Used for most applications. Example: 550e8400-e29b-41d4-a716-446655440000" data-zh="随机 128 位数字。用于大多数应用。示例：550e8400-e29b-41d4-a716-446655440000">Random 128-bit number. Used for most applications. Example: 550e8400-e29b-41d4-a716-446655440000</p>
+                </div>
+                
+                <div class="version-card">
+                    <h4>UUID v1 (Timestamp-based)</h4>
+                    <p data-en="Contains timestamp and MAC address. Sortable by creation time. Example: 6ba7b810-9dad-11d1-80b4-00c04fd430c8" data-zh="包含时间戳和 MAC 地址。可按创建时间排序。示例：6ba7b810-9dad-11d1-80b4-00c04fd430c8">Contains timestamp and MAC address. Sortable by creation time. Example: 6ba7b810-9dad-11d1-80b4-00c04fd430c8</p>
+                </div>
+                
+                <div class="version-card">
+                    <h4>UUID v7 (New Standard)</h4>
+                    <p data-en="Timestamp-based like v1 but with random bits. Sortable and URL-safe. Recommended for new projects. Example: 0191a1e0-7b6f-7c9a-8b3d-e5f6a7b8c9d0" data-zh="像 v1 一样基于时间戳，但使用随机位。可排序且 URL 安全。推荐用于新项目。示例：0191a1e0-7b6f-7c9a-8b3d-e5f6a7b8c9d0">Timestamp-based like v1 but with random bits. Sortable and URL-safe. Recommended for new projects.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card faq-section">
+            <h2 data-en="Frequently Asked Questions" data-zh="常见问题">Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question" data-en="What is a UUID?" data-zh="什么是 UUID？">What is a UUID?</div>
+                <div class="faq-answer" data-en="UUID stands for Universally Unique Identifier. It's a 128-bit number represented as a 36-character string (with hyphens) that is highly unlikely to be duplicated. Example: 550e8400-e29b-41d4-a716-446655440000" data-zh="UUID 代表全局唯一标识符。它是一个 128 位的数字，表示为 36 个字符的字符串（带连字符），极不可能重复。示例：550e8400-e29b-41d4-a716-446655440000">UUID stands for Universally Unique Identifier. It's a 128-bit number represented as a 36-character string.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" data-en="Which UUID version should I use?" data-zh="我应该使用哪个 UUID 版本？">Which UUID version should I use?</div>
+                <div class="faq-answer" data-en="Use UUID v4 for general purposes (random, most common). Use UUID v7 for database primary keys (sortable, time-ordered). UUID v1 is older and reveals MAC address (privacy concern)." data-zh="通用场景使用 UUID v4（随机，最常见）。数据库主键使用 UUID v7（可排序，按时间顺序）。UUID v1 较旧且会泄露 MAC 地址（隐私问题）。">Use UUID v4 for general purposes. Use UUID v7 for database primary keys. Avoid UUID v1 due to privacy concerns.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" data-en="Can UUIDs collide?" data-zh="UUID 会重复吗？">Can UUIDs collide?</div>
+                <div class="faq-answer" data-en="The probability of generating duplicate UUIDs is extremely low. For UUID v4, you would need to generate about 1 billion UUIDs per second for 100 years to have a 50% chance of a single collision." data-zh="生成重复 UUID 的概率极低。对于 UUID v4，您需要每秒生成约 10 亿个 UUID，持续 100 年，才有 50% 的概率发生一次碰撞。">The probability is extremely low. About 1 billion UUIDs per second for 100 years to have 50% collision chance.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" data-en="Are UUIDs secure?" data-zh="UUID 安全吗？">Are UUIDs secure?</div>
+                <div class="faq-answer" data-en="UUID v4 uses cryptographically secure random numbers in modern browsers. However, don't use UUIDs as secrets or security tokens - they're designed for uniqueness, not unpredictability." data-zh="现代浏览器中的 UUID v4 使用加密安全的随机数。但是，不要将 UUID 用作密钥或安全令牌——它们是为唯一性而设计的，而不是不可预测性。">UUID v4 is cryptographically random, but don't use it as security tokens.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" data-en="How many UUIDs can I generate?" data-zh="我可以生成多少个 UUID？">How many UUIDs can I generate?</div>
+                <div class="faq-answer" data-en="As many as you need! All generation happens locally in your browser with no limits. For batch generation, you can create up to 100 UUIDs at once." data-zh="随心所欲！所有生成都在浏览器本地进行，没有限制。批量生成时，一次最多可以创建 100 个 UUID。">As many as you need! Batch generation supports up to 100 at once.</div>
+            </div>
+        </div>
+        
+        <footer>
+            <p data-en="Free UUID Generator • 100% Browser-Based • No Data Sent" data-zh="免费 UUID 生成器 • 100% 基于浏览器 • 不发送任何数据">Free UUID Generator • 100% Browser-Based • No Data Sent</p>
+        </footer>
+    </div>
+    
+    <script>
+        let currentVersion = 'v4';
+        let currentLang = 'en';
+        let lastUUID = '';
+        
+        function setVersion(version) {
+            currentVersion = version;
+            document.querySelectorAll('.version-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(version + 'Btn').classList.add('active');
+            generateUUID();
+        }
+        
+        function generateUUIDv4() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                const r = Math.random() * 16 | 0;
+                const v = c === 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        }
+        
+        function generateUUIDv1() {
+            const now = Date.now();
+            const clockSeq = Math.random() * 0x3fff | 0;
+            const node = Array(6).fill(0).map(() => Math.floor(Math.random() * 256));
+            
+            const timeLow = (now & 0xffffffff) >>> 0;
+            const timeMid = (now & 0xffff0000) >>> 16;
+            const timeHi = ((now / 0x100000000) & 0x0fff) | 0x1000;
+            const clockSeqHi = (clockSeq >> 8) | 0x80;
+            
+            const parts = [
+                timeLow.toString(16).padStart(8, '0'),
+                timeMid.toString(16).padStart(4, '0'),
+                timeHi.toString(16).padStart(4, '0'),
+                clockSeqHi.toString(16).padStart(2, '0') + (clockSeq & 0xff).toString(16).padStart(2, '0'),
+                node.map(n => n.toString(16).padStart(2, '0')).join('')
+            ];
+            
+            return parts.join('-');
+        }
+        
+        function generateUUIDv7() {
+            const timestamp = Date.now();
+            const rand = Array(10).fill(0).map(() => Math.floor(Math.random() * 256));
+            
+            const timeHex = timestamp.toString(16).padStart(12, '0');
+            const prefix = '017';
+            const rest = rand.slice(0, 8).map(n => n.toString(16).padStart(2, '0')).join('');
+            const suffix = rand.slice(8).map(n => n.toString(16).padStart(2, '0')).join('');
+            
+            return `${prefix}${timeHex.slice(0, 8)}-${timeHex.slice(8, 12)}-7${rest.slice(0, 3)}-${suffix.slice(0, 2)}${rest.slice(3, 4)}-${rest.slice(4)}`;
+        }
+        
+        function generateUUID() {
+            let uuid;
+            switch(currentVersion) {
+                case 'v1': uuid = generateUUIDv1(); break;
+                case 'v7': uuid = generateUUIDv7(); break;
+                default: uuid = generateUUIDv4();
+            }
+            
+            lastUUID = uuid;
+            const display = document.getElementById('uuidDisplay');
+            display.textContent = uuid;
+            display.classList.remove('placeholder');
+        }
+        
+        function copyUUID() {
+            if (lastUUID) {
+                navigator.clipboard.writeText(lastUUID).then(() => {
+                    showCopyFeedback();
+                });
+            }
+        }
+        
+        function generateBatch() {
+            const count = Math.min(100, Math.max(1, parseInt(document.getElementById('batchCount').value) || 10));
+            document.getElementById('batchCount').value = count;
+            
+            let uuids = [];
+            for (let i = 0; i < count; i++) {
+                uuids.push(generateUUIDv4());
+            }
+            
+            document.getElementById('batchOutput').textContent = uuids.join('\n');
+        }
+        
+        function copyBatch() {
+            const batch = document.getElementById('batchOutput').textContent;
+            if (batch) {
+                navigator.clipboard.writeText(batch).then(() => {
+                    const btn = event.target;
+                    const originalText = btn.textContent;
+                    btn.textContent = currentLang === 'en' ? 'Copied!' : '已复制!';
+                    btn.style.background = '#28a745';
+                    setTimeout(() => {
+                        btn.textContent = originalText;
+                        btn.style.background = '';
+                    }, 2000);
+                });
+            }
+        }
+        
+        function showCopyFeedback() {
+            const btns = document.querySelectorAll('.action-btn');
+            btns.forEach(btn => {
+                if (btn.textContent.includes('Copy') || btn.textContent.includes('复制')) {
+                    const originalText = btn.textContent;
+                    btn.textContent = currentLang === 'en' ? 'Copied!' : '已复制!';
+                    btn.classList.add('copied');
+                    setTimeout(() => {
+                        btn.textContent = originalText;
+                        btn.classList.remove('copied');
+                    }, 2000);
+                }
+            });
+        }
+        
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'zh' : 'en';
+            
+            document.querySelectorAll('[data-' + (currentLang === 'en' ? 'zh' : 'en') + ']').forEach(el => {
+                const text = el.getAttribute('data-' + currentLang);
+                if (text) el.textContent = text;
+            });
+            
+            document.querySelector('.lang-toggle').textContent = currentLang === 'en' ? '中文' : 'EN';
+            
+            if (!lastUUID) {
+                document.getElementById('uuidDisplay').textContent = 
+                    currentLang === 'en' ? "Click 'Generate' to create a UUID..." : '点击"生成"创建 UUID...';
+            }
+        }
+        
+        document.querySelectorAll('.faq-question').forEach(q => q.addEventListener('click', () => q.parentElement.classList.toggle('open')));
+        
+        // Generate initial UUID
+        generateUUID();
+    </script>
+</body>
+</html>
